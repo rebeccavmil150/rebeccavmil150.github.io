@@ -127,9 +127,9 @@ h3 {
     align-items: center;
     justify-content: center;
     gap: 5.66px;
-    width: 196px;
-    height: 53.42px;
-    padding: 11.32px 35.38px;
+    width: auto;
+    height: 40px;
+    padding: 0 22px;
     border: 0.71px solid #F2F2F2;
     border-radius: 353px;
     background: rgba(214, 214, 214, 0.3);
@@ -140,6 +140,17 @@ h3 {
         0 24.4px 24.4px rgba(0, 0, 0, 0.09),
         0 55px 33px rgba(0, 0, 0, 0.05),
         0 98px 39px rgba(0, 0, 0, 0.01);
+}
+
+.knop-glas {
+    font-size: 15px;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.knop-glas:hover,
+.knop-glas:focus-visible {
+    background: rgba(243, 137, 51, 0.9);
+    color: var(--kleur-wit);
 }
 
 /* ==========================================================
@@ -211,6 +222,36 @@ h3 {
     gap: 48px;
     margin-right: auto;
     margin-left: 269px;      /* "werk" begint op x=480 in Figma, de merknaam is 211px breed */
+}
+
+/* Hover: oranje kleur + lijntje dat van links naar rechts inschuift */
+.nav__links a {
+    position: relative;
+    transition: color 0.25s ease;
+}
+
+.nav__links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--kleur-oranje);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav__links a:hover,
+.nav__links a:focus-visible {
+    color: var(--kleur-oranje);
+}
+
+.nav__links a:hover::after,
+.nav__links a:focus-visible::after {
+    transform: scaleX(1);
 }
 
 /* Titel + tagline onderaan de hero */
@@ -285,7 +326,7 @@ h3 {
 
 .stapel {
     position: relative;
-    height: 805px;
+    height: 685px;
 }
 
 /* Tekst links, verticaal gecentreerd */
@@ -309,7 +350,9 @@ h3 {
 }
 
 .stapel__uitleg {
-    color: rgba(240, 239, 235, 0.75);
+    font-size: 30px;
+    line-height: 1.25;
+    color: var(--kleur-wit);
 }
 
 /* Standaardtekst en de detailtekst van een gekozen map */
@@ -371,7 +414,7 @@ h3 {
     top: calc(var(--i) * 135px);   /* 0, 135, 270, 405 */
     left: 0;
     width: 100%;
-    height: 400px;
+    height: 280px;
 }
 
 /* De map: de titel (h3) bevat de knop. De knop wordt over de hele map
@@ -626,8 +669,7 @@ h3 {
     padding: 23px;
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 32px;
-    background-color: rgba(255, 255, 255, 0.09);
-    backdrop-filter: blur(12px);
+    background-color: rgba(255, 255, 255, 0.11);   /* geen backdrop-filter, zie .map: dat maakte het scrollen met 9 kaarten zwaar */
     box-shadow:
         0 14px 36px rgba(0, 0, 0, 0.22),
         inset 0 1px 1px rgba(255, 255, 255, 0.28);
@@ -653,7 +695,7 @@ h3 {
     gap: 10px;
 }
 
-/* Fotovlak: pas zichtbaar als de kaart open is (placeholder, hier komt later een foto) */
+/* Fotovlak: pas zichtbaar als de kaart open is */
 .tl-kaart__foto {
     display: none;
     flex: none;
@@ -818,21 +860,21 @@ h3 {
 }
 
 .tl-chips li {
-    padding: 6px 18px;
+    padding: 4px 14px;
     border: 1px solid var(--kleur-wit);
     border-radius: 999px;
-    font-size: 19.136px;
+    font-size: 15px;
     white-space: nowrap;
 }
 
 .tl-knop {
     position: relative;   /* boven de uitgerekte knop van de titel, zodat de link klikbaar blijft */
     z-index: 1;
-    padding: 12px 28px;
+    padding: 9px 22px;
     border-radius: 999px;
     background: var(--kleur-oranje);
     color: #2B2C30;
-    font-size: 19.136px;
+    font-size: 15px;
     white-space: nowrap;
     transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -854,7 +896,6 @@ h3 {
     background:
         linear-gradient(rgba(16, 46, 72, 0.72), rgba(16, 46, 72, 0.72)),
         rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(28px) saturate(1.2);
     box-shadow:
         0 14px 36px rgba(0, 0, 0, 0.22),
         inset 0 1px 1px rgba(255, 255, 255, 0.28);
@@ -1219,7 +1260,7 @@ h3 {
     line-height: 1.3;
 }
 
-/* Beeld (placeholder: gekleurd vlak met glasrand) */
+/* Beeld: gekleurd vlak met glasrand */
 .project-beeld-sectie {
     padding-bottom: 96px;
 }
@@ -1498,4 +1539,85 @@ h3 {
     .project-pagina { scroll-behavior: auto; }
     .onthul-start { opacity: 1; transform: none; }
     .project-volgend, .project-terug { transition: none; }
+}
+
+/* ==========================================================
+   MELDING OP KLEINE SCHERMEN
+   Onder 1280px breed verbergen we de site en tonen we alleen deze melding.
+   ========================================================== */
+.klein-scherm {
+    display: none;
+}
+
+@media (max-width: 1279px) {
+    body > :not(.klein-scherm) {
+        display: none !important;
+    }
+
+    body {
+        overflow: hidden;
+        background: var(--kleur-blauw-donker);
+    }
+
+    .klein-scherm {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background:
+            radial-gradient(60% 50% at 80% 15%, rgba(243, 137, 51, 0.45), transparent 70%),
+            radial-gradient(70% 60% at 15% 85%, rgba(32, 85, 119, 0.8), transparent 70%),
+            var(--kleur-blauw-donker);
+    }
+
+    .klein-scherm__kaart {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        max-width: 440px;
+        padding: 36px 32px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 32px;
+        background:
+            linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)),
+            rgba(255, 255, 255, 0.09);
+        box-shadow:
+            0 24px 48px rgba(0, 0, 0, 0.25),
+            inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    }
+
+    .klein-scherm__titel {
+        font-family: var(--font-kop);
+        font-weight: 800;
+        font-variation-settings: "CNTR" 0;
+        font-size: 44px;
+        line-height: 0.95;
+        text-transform: uppercase;
+    }
+
+    .klein-scherm__tekst {
+        font-size: 18px;
+        line-height: 1.35;
+        color: rgba(240, 239, 235, 0.85);
+    }
+}
+
+/* Skip-link: onzichtbaar tot hij met de toetsenbord (Tab) focus krijgt */
+.skip-link {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1100;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--kleur-oranje);
+    color: #2B2C30;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+    transform: none;
 }

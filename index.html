@@ -4,10 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rebecca van Mil — Portfolio</title>
+    <meta name="description" content="Portfolio van Rebecca van Mil, CMD-student in Maastricht: webdesign, development en grafisch ontwerp. Op zoek naar een plek waar ik kan groeien.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <a class="skip-link" href="#inhoud">Ga naar de inhoud</a>
+    <!-- Verschijnt alleen op schermen smaller dan 1280px; de site is gemaakt voor laptop en desktop -->
+    <div class="klein-scherm" role="alert">
+        <div class="klein-scherm__kaart">
+            <p class="tekst-klein"><span class="accent" aria-hidden="true">//</span> groter scherm nodig</p>
+            <p class="klein-scherm__titel">Open me op een laptop</p>
+            <p class="klein-scherm__tekst">Dit portfolio is gemaakt voor een groter scherm. Bekijk het op je laptop of computer om alles goed te zien.</p>
+        </div>
+    </div>
+
     <!-- Vaste, zacht morphende gradient achter de hele pagina -->
     <div class="achtergrond" aria-hidden="true">
         <span class="vlek vlek--blauw"></span>
@@ -29,12 +41,12 @@
 
             <a class="knop-glas" href="#contact">
                 <img src="assets/img/icon-sparkle.svg" alt="" width="17" height="17">
-                <span>Koffie?</span>
+                <span>Contact</span>
             </a>
         </div>
     </header>
 
-    <main>
+    <main id="inhoud">
         <section class="hero" id="hero">
             <div class="hero__inhoud container">
 
@@ -47,25 +59,25 @@
 
                 <div class="hero__meta tekst-klein">
                     <p>24 jaar, woonachtig in Maastricht</p>
-                    <p><span class="accent">//</span> scroll omlaag voor meer</p>
+                    <p><span class="accent" aria-hidden="true">//</span> scroll omlaag voor meer</p>
                 </div>
             </div>
         </section>
-        <section class="intro" id="intro">
+        <section class="intro" id="intro" aria-label="Over mij">
             <div class="intro__inhoud container">
                 <div class="intro__rij">
                     <h2>Een doorzetter die nieuwsgierig is en graag zelf dingen oppakt. Leergierig, gemotiveerd en op zoek naar een plek waar ik kan groeien</h2>
-                    <p class="intro__label"><span class="accent">//</span> wie ben ik</p>
+                    <p class="intro__label"><span class="accent" aria-hidden="true">//</span> wie ben ik</p>
                 </div>
                 <hr class="lijn lijn--oranje">
             </div>
         </section>
-        <section class="werk" id="werk">
+        <section class="werk" id="werk" aria-label="Werk">
             <div class="werk__inhoud container">
                 <div class="stapel">
                     <div class="stapel__info" aria-live="polite">
                         <div class="stapel__standaard">
-                            <h2 class="stapel__label tekst-klein"><span class="accent">//</span> uitgelicht werk</h2>
+                            <h2 class="stapel__label tekst-klein"><span class="accent" aria-hidden="true">//</span> uitgelicht werk</h2>
                             <p class="stapel__uitleg">Klik op een map om te zien waar ik aan gewerkt heb.</p>
                         </div>
 
@@ -86,14 +98,14 @@
                         <article class="stapel__detail" id="map-detail-03" hidden>
                             <p class="stapel__detail-label accent">// 03 · ontwerp &amp; techniek</p>
                             <h3 class="stapel__detail-titel">Arduino-project</h3>
-                            <p class="stapel__detail-tekst">Een interactief project op de Arduino, van idee tot werkend prototype.</p>
+                            <p class="stapel__detail-tekst">Live visuals bij Left to Right van Marcollective, bestuurd met een zelfgebouwde houten controller.</p>
                             <a class="stapel__detail-link accent" href="project-arduino.html">lees meer →</a>
                         </article>
 
                         <article class="stapel__detail" id="map-detail-04" hidden>
-                            <p class="stapel__detail-label accent">// 04 · ontwerp in Figma</p>
+                            <p class="stapel__detail-label accent">// 04 · webdesign &amp; development</p>
                             <h3 class="stapel__detail-titel">Deze website</h3>
-                            <p class="stapel__detail-tekst">De website die je nu bekijkt, helemaal zelf ontworpen in Figma. Zo werk ik van idee naar eindontwerp.</p>
+                            <p class="stapel__detail-tekst">Mijn eigen portfolio, gemaakt voor stagebedrijven: ontworpen in Figma en gebouwd in code, deels met hulp van AI.</p>
                             <a class="stapel__detail-link accent" href="project-deze-website.html">lees meer →</a>
                         </article>
                     </div>
@@ -102,7 +114,7 @@
                         <li class="map-item" style="--i: 0">
                             <div class="map">
                                 <p class="map__tab tekst-klein">// 01</p>
-                                <h3 class="map__titel"><button class="map__knop" type="button" aria-controls="map-detail-01" aria-expanded="false">Website SV Koko</button></h3>
+                                <h3 class="map__titel"><button class="map__knop" type="button" aria-controls="map-detail-01" aria-expanded="false">Website SV KoKo</button></h3>
                                 <p class="map__soort tekst-klein">webdesign &amp; development</p>
                             </div>
                         </li>
@@ -133,11 +145,11 @@
                 <hr class="lijn lijn--oranje">
             </div>
         </section>
-        <section class="tijdlijn" id="tijdlijn">
+        <section class="tijdlijn" id="tijdlijn" aria-labelledby="ervaring-titel">
             <div class="tijdlijn__inhoud">
                 <div class="tijdlijn__kop container">
-                    <h2 class="tijdlijn__titel">Ervaring</h2>
-                    <p class="tijdlijn__label"><span class="accent">//</span> mijn route</p>
+                    <h2 class="tijdlijn__titel" id="ervaring-titel">Ervaring</h2>
+                    <p class="tijdlijn__label"><span class="accent" aria-hidden="true">//</span> mijn route</p>
                 </div>
 
                 <div class="tijdlijn__scroll">
@@ -149,7 +161,7 @@
                                 <div class="tl-kaart__foto tl-kaart__foto--blauw" aria-hidden="true"><img src="assets/img/ervaring-mbo.jpeg" alt="" loading="lazy"></div>
                                 <div class="tl-kaart__info">
                                     <p class="tl-kaart__datum">// 2018 – 2021</p>
-                                    <h3 class="tl-kaart__titel"><button class="tl-kaart__knop" type="button" aria-controls="tl-open-1" aria-expanded="false">Applicatie- en multimedia design</button></h3>
+                                    <h3 class="tl-kaart__titel"><button class="tl-kaart__knop" type="button" aria-controls="tl-open-1" aria-expanded="false">Applicatie- en Media Ontwikkeling</button></h3>
                                     <p class="tl-kaart__tekst">MBO-4 software- en webdevelopment</p>
                                     <div class="tl-kaart__open" id="tl-open-1" hidden>
                                         <p class="tl-kaart__beschrijving">Na de HAVO begonnen en cum laude afgerond, met een focus op front-end development en het vertalen van designs naar functionele code. Twee jaar op rij stage gelopen bij IVENGI.</p>
@@ -168,7 +180,7 @@
                             <div class="tl-kaart">
                                 <div class="tl-kaart__foto tl-kaart__foto--donker" aria-hidden="true"><img src="assets/img/ervaring-websites-web.jpg" alt="" loading="lazy"></div>
                                 <div class="tl-kaart__info">
-                                    <p class="tl-kaart__datum">// 2018 – nu · bijbaan</p>
+                                    <p class="tl-kaart__datum">// 2017 – nu · bijbaan</p>
                                     <h3 class="tl-kaart__titel"><button class="tl-kaart__knop" type="button" aria-controls="tl-open-2" aria-expanded="false">Websites bouwen</button></h3>
                                     <p class="tl-kaart__tekst">Kleinschalige websites bouwen. Zowel enkel HTML/CSS als met Wordpress</p>
                                     <div class="tl-kaart__open" id="tl-open-2" hidden>
@@ -190,17 +202,16 @@
                             <div class="tl-kaart">
                                 <div class="tl-kaart__foto tl-kaart__foto--perzik" aria-hidden="true"><img src="assets/img/ervaring-psychologie.jpg" alt="" loading="lazy"></div>
                                 <div class="tl-kaart__info">
-                                    <p class="tl-kaart__datum">// 2021 – 2024</p>
+                                    <p class="tl-kaart__datum">// 2021 – 2023</p>
                                     <h3 class="tl-kaart__titel"><button class="tl-kaart__knop" type="button" aria-controls="tl-open-3" aria-expanded="false">Leren werken met het menselijk brein</button></h3>
                                     <p class="tl-kaart__tekst">Een uitstapje naar de psychologie</p>
                                     <div class="tl-kaart__open" id="tl-open-3" hidden>
-                                        <p class="tl-kaart__beschrijving">Ik werk graag met mensen. Om beter te begrijpen waarom mensen doen wat ze doen, studeerde ik Toegepaste Psychologie en haalde mijn propedeuse met een 8,6 gemiddeld. Daarna studeerde ik aan de Universiteit Maastricht, maar ik merkte dat ik de techniek miste.</p>
+                                        <p class="tl-kaart__beschrijving">Ik werk graag met mensen. Om beter te begrijpen waarom mensen doen wat ze doen, studeerde ik Toegepaste Psychologie en haalde mijn propedeuse cum laude met een 8,6 gemiddeld. Daarna studeerde ik aan de Universiteit Maastricht, maar ik merkte dat ik de techniek miste.</p>
                                         <div class="tl-kaart__acties">
                                             <ul class="tl-chips">
                                                 <li>Psychologie</li>
                                                 <li>Biometrie</li>
                                             </ul>
-                                            <a class="tl-knop" href="#">Meer in mijn CV ↗</a>
                                         </div>
                                     </div>
                                 </div>
@@ -214,7 +225,7 @@
                                     <h3 class="tl-kaart__titel"><button class="tl-kaart__knop" type="button" aria-controls="tl-open-4" aria-expanded="false">Voorzitter &amp; extern SV KoKo</button></h3>
                                     <p class="tl-kaart__tekst">Fulltime bestuursjaar, twee rollen</p>
                                     <div class="tl-kaart__open" id="tl-open-4" hidden>
-                                        <p class="tl-kaart__beschrijving">Bij KoKo had ik een fulltime bestuursjaar, vaak met meer uren dan een volle werkweek. Als vicevoorzitter en bestuurslid extern onderhield ik contact met sponsoren zoals Bavaria en Stelz, de universiteit en de gemeente, organiseerde ik de INKOM, begeleidde ik commissies en dacht ik mee over het beleid. Toen de voorzitter halverwege wegviel, nam ik die rol erbij: ik werd het gezicht van de vereniging, vertegenwoordigde KoKo naar buiten en hield het bestuur op koers.</p>
+                                        <p class="tl-kaart__beschrijving">Bij KoKo had ik een fulltime bestuursjaar, vaak met meer uren dan een volle werkweek. Als vicevoorzitter en bestuurslid extern onderhield ik contact met sponsoren zoals Bavaria en Stelz, de universiteit en de gemeente, organiseerde ik vanuit KoKo de INKOM, waarbij ik de organisatorische kant deed en verschillende groepen begeleidde, en dacht ik mee over het beleid. Toen de voorzitter halverwege wegviel, nam ik die rol erbij: ik werd het gezicht van de vereniging (±350 leden), vertegenwoordigde KoKo naar buiten en hield het bestuur van zes op koers.</p>
                                         <div class="tl-kaart__acties">
                                             <ul class="tl-chips">
                                                 <li>Leiderschap</li>
@@ -312,7 +323,7 @@
                                     <div class="tl-kaart__open" id="tl-open-9" hidden>
                                         <p class="tl-kaart__beschrijving">Dit is een selectie uit mijn cv, met de ervaringen die mij het meest hebben gevormd. Benieuwd naar het volledige plaatje?</p>
                                         <div class="tl-kaart__acties">
-                                            <a class="tl-knop" href="#">Open mijn CV ↗</a>
+                                            <a class="tl-knop" href="assets/cv-rebecca-van-mil.pdf" target="_blank" rel="noopener">Meer in mijn CV ↗</a>
                                         </div>
                                     </div>
                                 </div>
@@ -332,26 +343,26 @@
 
             <div class="footer__rij">
                 <figure class="footer__foto">
-                    <img src="assets/img/rebecca-contact.jpg" alt="Portret van Rebecca van Mil" width="871" height="1148">
+                    <img src="assets/img/rebecca-contact.jpg" alt="Portret van Rebecca van Mil" width="871" height="1148" loading="lazy">
                 </figure>
 
                 <div class="footer__kop">
-                    <p class="tekst-klein"><span class="accent">//</span> contact</p>
-                    <h2 class="footer__titel">Koffie drinken?</h2>
-                    <p class="footer__tekst tekst-klein">Het lijkt me leuk om elkaar te leren kennen.<br>Hiernaast vind je mijn contactgegevens.</p>
+                    <p class="tekst-klein"><span class="accent" aria-hidden="true">//</span> contact</p>
+                    <h2 class="footer__titel">Even kennismaken?</h2>
+                    <p class="footer__tekst tekst-klein">Heb je een vraag of benieuwd naar andere zaken?<br>Hiernaast vind je mijn contactgegevens.</p>
                 </div>
 
                 <ul class="contactlijst">
                     <li>
-                        <a class="contactlijst__link" href="mailto:Rebeccavanmil@gmail.com">
+                        <a class="contactlijst__link" href="mailto:rebeccavanmil@gmail.com">
                             <div class="contactlijst__tekst">
-                                <p class="contactlijst__waarde">Rebeccavanmil@gmail.com</p>
+                                <p class="contactlijst__waarde">rebeccavanmil@gmail.com</p>
                                 <p class="contactlijst__soort tekst-klein">E-mail</p>
                             </div>
                         </a>
                     </li>
                     <li>
-                        <a class="contactlijst__link" href="https://www.linkedin.com/in/REBECCA-LINKEDIN-URL" target="_blank" rel="noopener">
+                        <a class="contactlijst__link" href="https://www.linkedin.com/in/rebecca-van-mil-b37579442/" target="_blank" rel="noopener">
                             <div class="contactlijst__tekst">
                                 <p class="contactlijst__waarde">Rebecca van Mil</p>
                                 <p class="contactlijst__soort tekst-klein">LinkedIn</p>

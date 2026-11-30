@@ -5,10 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Posterset — Rebecca van Mil</title>
     <meta name="description" content="Een set posters voor mijn nieuwe studentenkamer: zelfgemaakt, van alles wat ik tof vind. Elk ontwerp vertelt iets over mij.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="project-pagina">
+    <a class="skip-link" href="#inhoud">Ga naar de inhoud</a>
+    <!-- Verschijnt alleen op schermen smaller dan 1280px; de site is gemaakt voor laptop en desktop -->
+    <div class="klein-scherm" role="alert">
+        <div class="klein-scherm__kaart">
+            <p class="tekst-klein"><span class="accent" aria-hidden="true">//</span> groter scherm nodig</p>
+            <p class="klein-scherm__titel">Open me op een laptop</p>
+            <p class="klein-scherm__tekst">Dit portfolio is gemaakt voor een groter scherm. Bekijk het op je laptop of computer om alles goed te zien.</p>
+        </div>
+    </div>
+
     <!-- Vaste, zacht morphende gradient achter de hele pagina -->
     <div class="achtergrond" aria-hidden="true">
         <span class="vlek vlek--blauw"></span>
@@ -30,12 +41,12 @@
 
             <a class="knop-glas" href="#contact">
                 <img src="assets/img/icon-sparkle.svg" alt="" width="17" height="17">
-                <span>Koffie?</span>
+                <span>Contact</span>
             </a>
         </div>
     </header>
 
-    <main>
+    <main id="inhoud">
         <!-- Kop van het project -->
         <section class="project-kop" aria-labelledby="project-titel">
             <div class="container">
@@ -62,7 +73,7 @@
             </div>
         </section>
 
-        <!-- Hoofdbeeld (placeholder: vervang door een afbeelding) -->
+        <!-- Hoofdbeeld -->
         <section class="project-beeld-sectie" aria-label="Hoofdbeeld">
             <div class="container">
                 <figure class="project-beeld project-beeld--muur" data-onthul>
@@ -157,7 +168,7 @@
         <!-- Volgend project -->
         <section class="project-volgend-sectie" aria-labelledby="volgend-titel">
             <div class="container">
-                <h2 id="volgend-titel" class="tekst-klein project-volgend-label"><span class="accent">//</span> volgend project</h2>
+                <h2 id="volgend-titel" class="tekst-klein project-volgend-label"><span class="accent" aria-hidden="true">//</span> volgend project</h2>
                 <a class="project-volgend" href="project-arduino.html">
                     <span class="project-volgend__tab tekst-klein">// 03</span>
                     <span class="project-volgend__titel">Arduino-project</span>
@@ -173,26 +184,26 @@
 
             <div class="footer__rij">
                 <figure class="footer__foto">
-                    <img src="assets/img/rebecca-contact.jpg" alt="Portret van Rebecca van Mil" width="871" height="1148">
+                    <img src="assets/img/rebecca-contact.jpg" alt="Portret van Rebecca van Mil" width="871" height="1148" loading="lazy">
                 </figure>
 
                 <div class="footer__kop">
-                    <p class="tekst-klein"><span class="accent">//</span> contact</p>
-                    <h2 class="footer__titel">Koffie drinken?</h2>
-                    <p class="footer__tekst tekst-klein">Het lijkt me leuk om elkaar te leren kennen.<br>Hiernaast vind je mijn contactgegevens.</p>
+                    <p class="tekst-klein"><span class="accent" aria-hidden="true">//</span> contact</p>
+                    <h2 class="footer__titel">Even kennismaken?</h2>
+                    <p class="footer__tekst tekst-klein">Heb je een vraag of benieuwd naar andere zaken?<br>Hiernaast vind je mijn contactgegevens.</p>
                 </div>
 
                 <ul class="contactlijst">
                     <li>
-                        <a class="contactlijst__link" href="mailto:Rebeccavanmil@gmail.com">
+                        <a class="contactlijst__link" href="mailto:rebeccavanmil@gmail.com">
                             <div class="contactlijst__tekst">
-                                <p class="contactlijst__waarde">Rebeccavanmil@gmail.com</p>
+                                <p class="contactlijst__waarde">rebeccavanmil@gmail.com</p>
                                 <p class="contactlijst__soort tekst-klein">E-mail</p>
                             </div>
                         </a>
                     </li>
                     <li>
-                        <a class="contactlijst__link" href="https://www.linkedin.com/in/REBECCA-LINKEDIN-URL" target="_blank" rel="noopener">
+                        <a class="contactlijst__link" href="https://www.linkedin.com/in/rebecca-van-mil-b37579442/" target="_blank" rel="noopener">
                             <div class="contactlijst__tekst">
                                 <p class="contactlijst__waarde">Rebecca van Mil</p>
                                 <p class="contactlijst__soort tekst-klein">LinkedIn</p>

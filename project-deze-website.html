@@ -5,10 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Deze website — Rebecca van Mil</title>
     <meta name="description" content="Mijn eigen portfolio, gemaakt voor stagebedrijven. Een eigentijds ontwerp met een vleugje futurisme, ontworpen in Figma en gebouwd in code, deels met hulp van AI.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="project-pagina">
+    <a class="skip-link" href="#inhoud">Ga naar de inhoud</a>
+    <!-- Verschijnt alleen op schermen smaller dan 1280px; de site is gemaakt voor laptop en desktop -->
+    <div class="klein-scherm" role="alert">
+        <div class="klein-scherm__kaart">
+            <p class="tekst-klein"><span class="accent" aria-hidden="true">//</span> groter scherm nodig</p>
+            <p class="klein-scherm__titel">Open me op een laptop</p>
+            <p class="klein-scherm__tekst">Dit portfolio is gemaakt voor een groter scherm. Bekijk het op je laptop of computer om alles goed te zien.</p>
+        </div>
+    </div>
+
     <!-- Vaste, zacht morphende gradient achter de hele pagina -->
     <div class="achtergrond" aria-hidden="true">
         <span class="vlek vlek--blauw"></span>
@@ -30,18 +41,18 @@
 
             <a class="knop-glas" href="#contact">
                 <img src="assets/img/icon-sparkle.svg" alt="" width="17" height="17">
-                <span>Koffie?</span>
+                <span>Contact</span>
             </a>
         </div>
     </header>
 
-    <main>
+    <main id="inhoud">
         <!-- Kop van het project -->
         <section class="project-kop" aria-labelledby="project-titel">
             <div class="container">
                 <a class="project-terug tekst-klein accent" href="index.html#werk">← alle werk</a>
 
-                <p class="project-label accent">// 04 · ontwerp in Figma</p>
+                <p class="project-label accent">// 04 · webdesign &amp; development</p>
                 <h1 class="titel project-titel" id="project-titel">Deze website</h1>
                 <p class="project-lead">Mijn eigen portfolio, gemaakt voor stagebedrijven. Een eigentijds ontwerp met een vleugje futurisme, ontworpen in Figma en gebouwd in code, deels met hulp van AI.</p>
 
@@ -62,11 +73,11 @@
             </div>
         </section>
 
-        <!-- Hoofdbeeld (placeholder: vervang door een afbeelding) -->
+        <!-- Hoofdbeeld -->
         <section class="project-beeld-sectie" aria-label="Hoofdbeeld">
             <div class="container">
                 <figure class="project-beeld project-beeld--donker project-beeld--site" data-onthul>
-                    <video src="assets/img/deze-website-demo.mp4" poster="assets/img/deze-website-1.jpg" width="1920" height="937" autoplay muted loop playsinline preload="metadata" aria-label="Schermopname waarin door mijn portfolio wordt gescrold: van de homepage via het werk-overzicht en de ervaring-tijdlijn naar het contactgedeelte."></video>
+                    <video src="assets/img/deze-website-demo.mp4" poster="assets/img/deze-website-1.jpg" width="1920" height="940" autoplay muted loop playsinline preload="metadata" aria-label="Schermopname waarin door mijn portfolio wordt gescrold: van de homepage via het werk-overzicht en de ervaring-tijdlijn naar het contactgedeelte."></video>
                 </figure>
             </div>
         </section>
@@ -103,19 +114,19 @@
             </div>
         </section>
 
-        <!-- Beelden (placeholders) -->
+        <!-- Beelden -->
         <section class="project-blok" aria-labelledby="beelden-titel">
             <div class="container">
                 <h2 id="beelden-titel" class="project-blok__titel">Beelden</h2>
                 <div class="project-galerij">
                     <figure class="project-beeld project-beeld--blauw project-galerij__breed project-beeld--site" data-onthul>
-                        <img src="assets/img/deze-website-2.jpg" width="1920" height="937" loading="lazy" alt="Screenshot van het werk-overzicht van mijn portfolio: de mappen met mijn projecten in glasstijl.">
+                        <img src="assets/img/deze-website-2.jpg" width="1920" height="940" loading="lazy" alt="Screenshot van het werk-overzicht van mijn portfolio: de mappen met mijn projecten in glasstijl.">
                     </figure>
                     <figure class="project-beeld project-beeld--oranje project-beeld--site" data-onthul>
-                        <img src="assets/img/deze-website-3.jpg" width="1920" height="937" loading="lazy" alt="Screenshot van de ervaring-tijdlijn van mijn portfolio, met kaartjes die uitklappen.">
+                        <img src="assets/img/deze-website-3.jpg" width="1920" height="940" loading="lazy" alt="Screenshot van de ervaring-tijdlijn van mijn portfolio, met kaartjes die uitklappen.">
                     </figure>
                     <figure class="project-beeld project-beeld--perzik project-beeld--site" data-onthul>
-                        <img src="assets/img/deze-website-4.jpg" width="1920" height="937" loading="lazy" alt="Screenshot van het contactgedeelte onderaan mijn portfolio, met mijn foto en contactgegevens.">
+                        <img src="assets/img/deze-website-4.jpg" width="1920" height="940" loading="lazy" alt="Screenshot van het contactgedeelte onderaan mijn portfolio, met mijn foto en contactgegevens.">
                     </figure>
                 </div>
             </div>
@@ -132,7 +143,7 @@
         <!-- Volgend project -->
         <section class="project-volgend-sectie" aria-labelledby="volgend-titel">
             <div class="container">
-                <h2 id="volgend-titel" class="tekst-klein project-volgend-label"><span class="accent">//</span> volgend project</h2>
+                <h2 id="volgend-titel" class="tekst-klein project-volgend-label"><span class="accent" aria-hidden="true">//</span> volgend project</h2>
                 <a class="project-volgend" href="project-koko.html">
                     <span class="project-volgend__tab tekst-klein">// 01</span>
                     <span class="project-volgend__titel">Website SV KoKo</span>
@@ -148,26 +159,26 @@
 
             <div class="footer__rij">
                 <figure class="footer__foto">
-                    <img src="assets/img/rebecca-contact.jpg" alt="Portret van Rebecca van Mil" width="871" height="1148">
+                    <img src="assets/img/rebecca-contact.jpg" alt="Portret van Rebecca van Mil" width="871" height="1148" loading="lazy">
                 </figure>
 
                 <div class="footer__kop">
-                    <p class="tekst-klein"><span class="accent">//</span> contact</p>
-                    <h2 class="footer__titel">Koffie drinken?</h2>
-                    <p class="footer__tekst tekst-klein">Het lijkt me leuk om elkaar te leren kennen.<br>Hiernaast vind je mijn contactgegevens.</p>
+                    <p class="tekst-klein"><span class="accent" aria-hidden="true">//</span> contact</p>
+                    <h2 class="footer__titel">Even kennismaken?</h2>
+                    <p class="footer__tekst tekst-klein">Heb je een vraag of benieuwd naar andere zaken?<br>Hiernaast vind je mijn contactgegevens.</p>
                 </div>
 
                 <ul class="contactlijst">
                     <li>
-                        <a class="contactlijst__link" href="mailto:Rebeccavanmil@gmail.com">
+                        <a class="contactlijst__link" href="mailto:rebeccavanmil@gmail.com">
                             <div class="contactlijst__tekst">
-                                <p class="contactlijst__waarde">Rebeccavanmil@gmail.com</p>
+                                <p class="contactlijst__waarde">rebeccavanmil@gmail.com</p>
                                 <p class="contactlijst__soort tekst-klein">E-mail</p>
                             </div>
                         </a>
                     </li>
                     <li>
-                        <a class="contactlijst__link" href="https://www.linkedin.com/in/REBECCA-LINKEDIN-URL" target="_blank" rel="noopener">
+                        <a class="contactlijst__link" href="https://www.linkedin.com/in/rebecca-van-mil-b37579442/" target="_blank" rel="noopener">
                             <div class="contactlijst__tekst">
                                 <p class="contactlijst__waarde">Rebecca van Mil</p>
                                 <p class="contactlijst__soort tekst-klein">LinkedIn</p>
