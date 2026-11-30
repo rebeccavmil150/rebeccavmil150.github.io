@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website SV KoKo — Rebecca van Mil</title>
+    <meta name="description" content="De website van SV KoKo, ontworpen en gebouwd in samenwerking met het bestuur. Van eerste schets tot live site.">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="project-pagina">
+    <!-- Vaste, zacht morphende gradient achter de hele pagina -->
+    <div class="achtergrond" aria-hidden="true">
+        <span class="vlek vlek--blauw"></span>
+        <span class="vlek vlek--oranje"></span>
+        <span class="vlek vlek--bruin"></span>
+        <span class="vlek vlek--blauw-licht"></span>
+    </div>
+
+    <!-- Navigatie: blijft bovenaan staan tijdens het scrollen -->
+    <header class="nav-balk container">
+        <div class="nav">
+            <a class="nav__merk" href="index.html#hero">CMD student jaar 2</a>
+
+            <nav class="nav__links" aria-label="Hoofdnavigatie">
+                <a href="index.html#intro">over mij</a>
+                <a href="index.html#werk">werk</a>
+                <a href="index.html#tijdlijn">ervaring</a>
+            </nav>
+
+            <a class="knop-glas" href="#contact">
+                <img src="assets/img/icon-sparkle.svg" alt="" width="17" height="17">
+                <span>Koffie?</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Kop van het project -->
+        <section class="project-kop" aria-labelledby="project-titel">
+            <div class="container">
+                <a class="project-terug tekst-klein accent" href="index.html#werk">← alle werk</a>
+
+                <p class="project-label accent">// 01 · webdesign &amp; development</p>
+                <h1 class="titel project-titel" id="project-titel">Website SV KoKo</h1>
+                <p class="project-lead">De website van SV KoKo, ontworpen en gebouwd in samenwerking met het bestuur. Van eerste schets tot live site.</p>
+
+                <dl class="project-meta">
+                    <div class="project-meta__rij">
+                        <dt class="tekst-klein accent">// rol</dt>
+                        <dd>Wordpress-development &amp; teksten</dd>
+                    </div>
+                    <div class="project-meta__rij">
+                        <dt class="tekst-klein accent">// periode</dt>
+                        <dd>2025 — 2026</dd>
+                    </div>
+                    <div class="project-meta__rij">
+                        <dt class="tekst-klein accent">// gebruikt</dt>
+                        <dd><ul class="tl-chips"><li>Wordpress</li><li>Figma</li><li>HTML</li><li>CSS</li></ul></dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- Hoofdbeeld (placeholder: vervang door een afbeelding) -->
+        <section class="project-beeld-sectie" aria-label="Hoofdbeeld">
+            <div class="container">
+                <figure class="project-beeld project-beeld--oranje" data-onthul>
+                    <img src="assets/img/svkoko-1.png" width="1920" height="1080" alt="De homepage van svkoko.nl met de kop 'Al 50 jaar de beste start van je studententijd', een foto van een lachende student en de cijfers over leden, disputen en commissies.">
+                </figure>
+            </div>
+        </section>
+
+        <!-- Het idee -->
+        <section class="project-blok" aria-labelledby="idee-titel">
+            <div class="container project-blok__rij">
+                <h2 id="idee-titel" class="project-blok__titel">Het idee</h2>
+                <p class="project-blok__tekst" data-onthul>SV KoKo is een studentenvereniging in Maastricht, opgericht in 1976. Het is een levendige gemeenschap die gelijkwaardigheid, diversiteit en persoonlijke ontwikkeling belangrijk vindt. De website is het eerste wat nieuwe studenten van KoKo zien, vooral aankomende eerstejaars die zich willen inschrijven voor de INKOM. Hij moest de warme, open sfeer van de vereniging laten zien en bezoekers snel naar inschrijven en meer informatie brengen.</p>
+            </div>
+        </section>
+
+        <!-- Aanpak -->
+        <section class="project-blok" aria-labelledby="aanpak-titel">
+            <div class="container">
+                <h2 id="aanpak-titel" class="project-blok__titel">Mijn aanpak</h2>
+                <ol class="project-stappen">
+                    <li class="project-stap" data-onthul>
+                        <p class="project-stap__nr accent tekst-klein">// 01</p>
+                        <h3 class="project-stap__titel">Schetsen</h3>
+                        <p class="project-stap__tekst">Samen met het bestuur keek ik wat de site moest vertellen en wat bezoekers als eerste moeten vinden. De site heeft onderdelen als over ons, INKOM, evenementen, zakelijk en contact.</p>
+                    </li>
+                    <li class="project-stap" data-onthul>
+                        <p class="project-stap__nr accent tekst-klein">// 02</p>
+                        <h3 class="project-stap__titel">Ontwerpen</h3>
+                        <p class="project-stap__tekst">Het ontwerp in Figma moest de warme, uitnodigende toon van de vereniging laten zien. Voor mij was de uitdaging om die sfeer goed te vangen in beeld en tekst.</p>
+                    </li>
+                    <li class="project-stap" data-onthul>
+                        <p class="project-stap__nr accent tekst-klein">// 03</p>
+                        <h3 class="project-stap__titel">Bouwen</h3>
+                        <p class="project-stap__tekst">Ik bouwde de website in Wordpress en paste de opmaak aan met HTML en CSS. Ook de teksten op de site heb ik geschreven of geregeld.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Beelden (placeholders) -->
+        <section class="project-blok" aria-labelledby="beelden-titel">
+            <div class="container">
+                <h2 id="beelden-titel" class="project-blok__titel">Beelden</h2>
+                <div class="project-galerij">
+                    <figure class="project-beeld project-beeld--blauw project-galerij__breed" data-onthul>
+                        <img src="assets/img/svkoko-2.png" width="1920" height="1080" loading="lazy" alt="De INKOM-pagina van svkoko.nl met een grote foto van een feestende menigte en een stuk tekst over wat de INKOM is.">
+                    </figure>
+                    <figure class="project-beeld project-beeld--oranje" data-onthul>
+                        <img src="assets/img/svkoko-3.png" width="1920" height="1080" loading="lazy" alt="Drie fotokaarten op svkoko.nl met sfeerbeelden van de INKOM, waaronder de KoKo-terras.">
+                    </figure>
+                    <figure class="project-beeld project-beeld--perzik" data-onthul>
+                        <img src="assets/img/svkoko-4.png" width="1920" height="1080" loading="lazy" alt="De pagina 'Blijf verbonden met KoKo' van svkoko.nl met een stapel boeken en cijfers over leden en borrels.">
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resultaat -->
+        <section class="project-blok" aria-labelledby="resultaat-titel">
+            <div class="container project-blok__rij">
+                <h2 id="resultaat-titel" class="project-blok__titel">Het resultaat</h2>
+                <p class="project-blok__tekst" data-onthul>De website staat live op svkoko.nl. Hij laat zien wie KoKo is, welke commissies en disputen er zijn en hoe je je inschrijft voor de INKOM. Het leukste én lastigste aan dit project was de sfeer van de vereniging vangen: een site die net zo warm en open aanvoelt als KoKo zelf.</p>
+            </div>
+            <div class="container project-blok__rij">
+                <span></span>
+                <a class="project-extern accent" href="https://svkoko.nl/" target="_blank" rel="noopener">bekijk svkoko.nl →</a>
+            </div>
+        </section>
+
+        <!-- Volgend project -->
+        <section class="project-volgend-sectie" aria-labelledby="volgend-titel">
+            <div class="container">
+                <h2 id="volgend-titel" class="tekst-klein project-volgend-label"><span class="accent">//</span> volgend project</h2>
+                <a class="project-volgend" href="project-posterset.html">
+                    <span class="project-volgend__tab tekst-klein">// 02</span>
+                    <span class="project-volgend__titel">Posterset</span>
+                    <span class="project-volgend__soort tekst-klein">grafisch ontwerp</span>
+                    <span class="project-volgend__pijl" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contact">
+        <div class="footer__inhoud container">
+
+            <div class="footer__rij">
+                <figure class="footer__foto">
+                    <img src="assets/img/rebecca-contact.jpg" alt="Portret van Rebecca van Mil" width="871" height="1148">
+                </figure>
+
+                <div class="footer__kop">
+                    <p class="tekst-klein"><span class="accent">//</span> contact</p>
+                    <h2 class="footer__titel">Koffie drinken?</h2>
+                    <p class="footer__tekst tekst-klein">Het lijkt me leuk om elkaar te leren kennen.<br>Hiernaast vind je mijn contactgegevens.</p>
+                </div>
+
+                <ul class="contactlijst">
+                    <li>
+                        <a class="contactlijst__link" href="mailto:Rebeccavanmil@gmail.com">
+                            <div class="contactlijst__tekst">
+                                <p class="contactlijst__waarde">Rebeccavanmil@gmail.com</p>
+                                <p class="contactlijst__soort tekst-klein">E-mail</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="contactlijst__link" href="https://www.linkedin.com/in/REBECCA-LINKEDIN-URL" target="_blank" rel="noopener">
+                            <div class="contactlijst__tekst">
+                                <p class="contactlijst__waarde">Rebecca van Mil</p>
+                                <p class="contactlijst__soort tekst-klein">LinkedIn</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="contactlijst__link" href="tel:+31646329917">
+                            <div class="contactlijst__tekst">
+                                <p class="contactlijst__waarde">+31 6 46329917</p>
+                                <p class="contactlijst__soort tekst-klein">Telefoon</p>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer__meta tekst-klein">
+                <p class="footer__copyright">© 2026 Rebecca van Mil · Maastricht</p>
+                <a class="footer__terug accent" href="#top">// terug naar boven ↑</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="js/project.js"></script>
+</body>
+</html>

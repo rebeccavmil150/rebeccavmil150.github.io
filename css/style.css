@@ -1,0 +1,1501 @@
+/* ==========================================================
+   1. FONTS
+   Bestandsnamen moeten overeenkomen met wat in assets/fonts staat.
+   ========================================================== */
+/* Thunder is een variabele font: gewicht 100-900 en contrast (CNTR) 0-100.
+   "Extra Bold LC" uit Figma = gewicht 800 en CNTR 0. */
+@font-face {
+    font-family: "Thunder";
+    src: url("../assets/fonts/Thunder-VF.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Satoshi";
+    src: url("../assets/fonts/Satoshi-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ==========================================================
+   2. TOKENS (uit Figma, Portfolio final)
+   ========================================================== */
+:root {
+    /* kleuren */
+    --kleur-wit: #F0EFEB;
+    --kleur-oranje: #F38933;
+    --kleur-blauw-donker: #102E48;
+    --kleur-blauw-licht: #205577;
+    --kleur-perzik: #FABC8B;
+
+    /* lettertypes */
+    --font-kop: "Thunder", sans-serif;
+    --font-tekst: "Satoshi", sans-serif;
+
+    /* tekststijlen (Figma: title / paragraph / sub paragraph) */
+    --tekst-title: 125px;        /* lineheight 0.85, Thunder 800 */
+    --tekst-heading-1: 58.625px; /* lineheight 0.87, Thunder 800 */
+    --tekst-paragraph: 24px;     /* lineheight 1.3,  Satoshi 700 */
+    --tekst-sub: 19.2px;         /* lineheight 1.3,  Satoshi 700 */
+
+    /* layout */
+    --pagina-breedte: 1440px;
+    --zijmarge: 75px;
+}
+
+/* ==========================================================
+   3. BASIS
+   ========================================================== */
+html {
+    font-synthesis: none;   /* geen nepvet of nepschuin van de browser */
+}
+
+body {
+    font-family: var(--font-tekst);
+    font-weight: 700;
+    font-size: var(--tekst-paragraph);
+    line-height: 1.3;
+    letter-spacing: 0;
+    color: var(--kleur-wit);
+    background-color: var(--kleur-blauw-donker);
+}
+
+/* Title: de grote naam in de hero (class="titel" op de h1) */
+.titel {
+    font-size: var(--tekst-title);
+    line-height: 0.85;
+}
+
+/* Container: de achtergrond van een sectie is altijd 100% breed,
+   de inhoud blijft maximaal 1440px breed en staat gecentreerd.
+   Op een scherm van 1920px krijg je dus ruimte links en rechts,
+   maar het ontwerp blijft precies zoals in Figma. */
+.container {
+    width: 100%;
+    max-width: var(--pagina-breedte);
+    margin-inline: auto;
+    padding-inline: var(--zijmarge);
+}
+
+/* Heading 1 uit Figma: Thunder, uppercase, 58,6px, regelhoogte 0,87.
+   Geldt voor h1, h2 en h3; de grote naam in de hero overschrijft dit met .titel. */
+h1,
+h2,
+h3 {
+    font-family: var(--font-kop);
+    font-weight: 800;
+    font-variation-settings: "CNTR" 0;
+    font-size: var(--tekst-heading-1);
+    line-height: 0.87;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+/* Sub paragraph: kleine tekst (meta, labels) */
+.tekst-klein {
+    font-size: var(--tekst-sub);
+}
+
+/* Oranje accent, bijvoorbeeld voor de // labels */
+.accent {
+    color: var(--kleur-oranje);
+}
+
+/* ==========================================================
+   4. GEDEELDE ONDERDELEN
+   ========================================================== */
+
+/* Dunne lijn tussen blokken (<hr class="lijn">) */
+.lijn {
+    width: 100%;
+    height: 0;
+    border: 0;
+    border-top: 1px solid rgba(240, 239, 235, 0.5);
+}
+
+/* Oranje variant van de lijn */
+.lijn--oranje {
+    border-top-color: rgba(243, 137, 51, 0.7);
+}
+
+/* Glazen knop (Figma: button glass) */
+.knop-glas {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5.66px;
+    width: 196px;
+    height: 53.42px;
+    padding: 11.32px 35.38px;
+    border: 0.71px solid #F2F2F2;
+    border-radius: 353px;
+    background: rgba(214, 214, 214, 0.3);
+    backdrop-filter: blur(3.18px);
+    color: #1F2A37;
+    box-shadow:
+        0 6px 13.4px rgba(0, 0, 0, 0.10),
+        0 24.4px 24.4px rgba(0, 0, 0, 0.09),
+        0 55px 33px rgba(0, 0, 0, 0.05),
+        0 98px 39px rgba(0, 0, 0, 0.01);
+}
+
+/* ==========================================================
+   5. HERO
+   ========================================================== */
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    overflow: hidden;
+}
+
+.hero__inhoud {
+    position: relative;      /* boven de gradient */
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    height: 100%;
+    padding-top: 40px;
+    padding-bottom: 18px;
+}
+
+/* Navigatie met glazen balk eromheen */
+/* Vaste balk bovenaan: blijft staan tijdens het scrollen. De balk zelf is onzichtbaar en laat klikken door;
+   alleen het glazen menu (.nav) pakt klikken op. */
+.nav-balk {
+    position: fixed;
+    top: 40px;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.nav {
+    pointer-events: auto;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 53.42px;
+}
+
+.nav::before {
+    content: "";
+    position: absolute;
+    inset: -8px -18px;       /* balk steekt 18px uit aan de zijkanten */
+    z-index: -1;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 35px;
+    /* iets donkerder en met meer blur dan de kaarten, zodat het menu leesbaar blijft boven tekst */
+    background:
+        linear-gradient(rgba(16, 46, 72, 0.35), rgba(16, 46, 72, 0.35)),
+        rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(16px);
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
+}
+
+.nav__merk {
+    color: var(--kleur-oranje);
+}
+
+.nav__links {
+    display: flex;
+    gap: 48px;
+    margin-right: auto;
+    margin-left: 269px;      /* "werk" begint op x=480 in Figma, de merknaam is 211px breed */
+}
+
+/* Titel + tagline onderaan de hero */
+.hero__titelrij {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.hero__tagline {
+    width: 302.4px;          /* Figma: 358px breed met 28px padding; padding links/rechts weggehaald */
+    padding-block: 28px;     /* zodat de tekst op één lijn staat met de hr en de meta-regel */
+    text-align: right;
+}
+
+/* Regel onderaan: locatie links, scroll-tekst rechts */
+.hero__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hero__meta p:last-child {
+    text-align: right;
+}
+
+/* ==========================================================
+   6. INTRO
+   ========================================================== */
+.intro__inhoud {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding-top: 100px;
+}
+
+/* Figma heeft hier 48px padding rondom. Links/rechts laten we weg,
+   zodat tekst op één lijn staat met de naam in de hero en de lijnen.
+   Wil je de inspringing uit Figma terug? Zet padding op 48px. */
+.intro__rij {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-block: 48px;
+}
+
+.intro__rij h2 {
+    width: 620px;
+}
+
+.intro__label {
+    width: 309.12px;
+    text-align: right;
+}
+
+/* ==========================================================
+   7. UITGELICHT WERK (de mappen)
+   Figma: 4 mappen van 646x400px, 135px onder elkaar gestapeld.
+   Elke map = een glazen lichaam (358px hoog) + een tabje (162x42px).
+   ========================================================== */
+.werk {
+    padding-bottom: 6px;
+}
+
+.werk__inhoud {
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
+    padding-top: 43px;
+}
+
+.stapel {
+    position: relative;
+    height: 805px;
+}
+
+/* Tekst links, verticaal gecentreerd */
+.stapel__info {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: 468px;
+    transform: translateY(-50%);
+}
+
+.stapel__label {
+    /* h2 met de stijl van een label (sub paragraph), niet van Heading 1 */
+    font-family: var(--font-tekst);
+    font-variation-settings: normal;
+    line-height: 1.3;
+    text-transform: none;
+}
+
+.stapel__uitleg {
+    color: rgba(240, 239, 235, 0.75);
+}
+
+/* Standaardtekst en de detailtekst van een gekozen map */
+.stapel__standaard,
+.stapel__detail {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* anders wint display:flex van het hidden-attribuut */
+.stapel__standaard[hidden],
+.stapel__detail[hidden] {
+    display: none;
+}
+
+.stapel__detail {
+    width: 468px;
+    font-size: 23.4px;
+    animation: tekst-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stapel__standaard {
+    animation: tekst-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes tekst-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.stapel__detail-titel {
+    width: 416px;
+    font-size: 52px;
+    line-height: 0.9;
+}
+
+.stapel__detail-link {
+    align-self: flex-start;
+}
+
+.stapel__detail-link:hover,
+.stapel__detail-link:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* Rechts: de stapel mappen */
+.mappen {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 646px;
+    height: 100%;
+}
+
+.map-item {
+    position: absolute;
+    top: calc(var(--i) * 135px);   /* 0, 135, 270, 405 */
+    left: 0;
+    width: 100%;
+    height: 400px;
+}
+
+/* De map: de titel (h3) bevat de knop. De knop wordt over de hele map
+   uitgerekt, zodat je overal op de map kunt klikken, ook met het toetsenbord. */
+.map {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 64px 0 0 29px;   /* de titel (h3) staat 64px van boven, 29px van links, zoals in Figma */
+    isolation: isolate;       /* het glas (::before) ligt hierbinnen onder de tekst */
+}
+
+.map__knop {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-transform: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.map__knop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* De map beweegt als een archiefmap die je een stukje omhoog trekt.
+   De beweging zit op .map; de hover wordt gemeten op .map-item, dat stilstaat,
+   zodat de map niet gaat trillen aan de onderkant. */
+.map {
+    transform: perspective(1200px) translateY(0) rotateX(0deg);
+    transform-origin: 50% 100%;   /* kantelt om de onderkant, als een map die je omhoog trekt */
+    /* 0.75s met een zachte overshoot: soepel erin, een veertje aan het eind */
+    transition: transform 0.75s cubic-bezier(0.2, 1.3, 0.35, 1);
+}
+
+.map::before,
+.map__tab {
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.5s ease,
+        color 0.3s ease;
+}
+
+.map__titel,
+.map__soort {
+    transition: color 0.3s ease;
+}
+
+.map-item:hover .map,
+.map-item:has(.map__knop:focus-visible) .map {
+    transform: perspective(1200px) translateY(-20px) rotateX(3deg);
+}
+
+.map-item:hover .map::before,
+.map-item:hover .map__tab,
+.map-item:has(.map__knop:focus-visible) .map::before,
+.map-item:has(.map__knop:focus-visible) .map__tab {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.45);
+    box-shadow:
+        0 26px 48px rgba(0, 0, 0, 0.3),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+/* Indrukken bij het klikken */
+.map-item:active .map {
+    transform: perspective(1200px) translateY(-8px) rotateX(1deg);
+    transition-duration: 0.15s;
+}
+
+/* Gekozen map: blijft omhoog en wordt oranje (zoals in Figma) */
+.map-item.is-gekozen .map {
+    transform: perspective(1200px) translateY(-20px) rotateX(3deg);
+}
+
+.map-item.is-gekozen .map__titel,
+.map-item.is-gekozen .map__soort,
+.map-item.is-gekozen .map__tab {
+    color: var(--kleur-oranje);
+}
+
+/* De outline van de knop zelf is onnodig; de hele map toont de focus */
+.map__knop:focus-visible {
+    outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .map,
+    .stapel__detail,
+    .stapel__standaard {
+        transition: none;
+        animation: none;
+    }
+}
+
+/* Glas, gedeeld door het lichaam en het tabje */
+.map::before,
+.map__tab {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(12px);
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
+}
+
+/* Lichaam: begint 42px onder de bovenkant (daar zit het tabje) */
+.map::before {
+    content: "";
+    position: absolute;
+    inset: 42px 0 0 0;
+    z-index: -1;
+    border-radius: 25px;
+}
+
+/* Waar het tabje aan de rand zit is de hoek van het lichaam recht */
+.map-item:first-child .map::before { border-top-left-radius: 0; }
+.map-item:last-child .map::before  { border-top-right-radius: 0; }
+
+/* Tabje: schuift per map 25% op naar rechts */
+.map__tab {
+    position: absolute;
+    top: 0;
+    left: calc(var(--i) * 24.97%);
+    width: 25.08%;
+    height: 42px;
+    padding: 9px 15px;
+    border-radius: 15px 15px 0 0;
+    white-space: nowrap;
+}
+
+.map__titel {
+    white-space: nowrap;
+}
+
+.map__soort {
+    position: absolute;
+    top: 88px;
+    right: 45px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* ==========================================================
+   8. ERVARING (tijdlijn)
+   Figma: horizontale baan van 4100px (9 kaarten van 420px, 40px ertussen)
+   in een venster van 1290x750px. Oneven kaarten staan boven de route,
+   even kaarten eronder. De route loopt door het midden van de stippen.
+   ========================================================== */
+/* Scroll-tijdlijn: het blok blijft vastgepind staan terwijl je omlaag scrolt,
+   en de tijdlijn schuift ondertussen horizontaal (zie script.js).
+   De hoogte van de hele sectie en de sticky-positie worden door JavaScript ingesteld. */
+.tijdlijn__inhoud {
+    position: sticky;
+    top: 0;
+    padding-top: 18px;
+}
+
+.tijdlijn__kop {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+/* Figma: 81.25px met regelhoogte 1.3 (anders dan de andere koppen) */
+.tijdlijn__titel {
+    font-size: 81.25px;
+    line-height: 1.3;
+}
+
+.tijdlijn__label {
+    padding-top: 32px;
+    font-size: var(--tekst-sub);
+    white-space: nowrap;
+}
+
+/* Venster: over de volle breedte van het scherm; je scrolt horizontaal door de baan.
+   Aan de randen faden de kaartjes en de lijn zacht weg (script.js zet --fade-l en --fade-r:
+   aan het begin en einde van de tijdlijn is er geen fade, zodat het eerste en laatste kaartje gewoon zichtbaar zijn). */
+.tijdlijn__scroll {
+    height: 750px;
+    overflow: clip;         /* alleen een venster: de tijdlijn erin beweegt met een transform (soepeler dan scrollLeft) */
+    --fade-l: 0px;
+    --fade-r: 0px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+}
+
+.tijdlijn__baan {
+    position: relative;
+    will-change: transform;   /* wordt per beeld verplaatst door script.js */
+    /* het eerste en laatste kaartje starten op dezelfde plek als de rest van de pagina; de lijn loopt tot aan de schermrand */
+    padding-inline: max(var(--zijmarge), calc((100% - var(--pagina-breedte)) / 2 + var(--zijmarge)));
+    width: max-content;   /* 9 kaarten van 420px + 8 x 40px = 4100px; wordt breder als een kaart opengaat */
+    height: 750px;
+}
+
+.tijdlijn__lijst {
+    display: flex;
+    gap: 40px;
+}
+
+.tl-route {
+    position: absolute;
+    top: 356px;
+    left: 0;
+    max-width: none;      /* de route is 4100px breed, niet inkrimpen */
+    pointer-events: none;
+    overflow: visible;
+}
+
+/* De route wordt door JavaScript als svg getekend (zodat hij meegroeit met een open kaart) */
+.tl-route path {
+    fill: none;
+    stroke: var(--kleur-oranje);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.tl-route__basis {
+    opacity: 0.35;
+}
+
+/* Het stuk route tot de open kaart: verschijnt zacht */
+.tl-route path:last-child {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.tl-item {
+    position: relative;
+    flex: none;
+    width: 420px;
+    height: 750px;
+}
+
+/* Kaart (dicht): glas, dezelfde stijl als de mappen.
+   De rand is er al zodat de tekst niet verschuift als de kaart opengaat. */
+.tl-kaart {
+    position: absolute;
+    left: 0;
+    display: flex;
+    gap: 24px;
+    width: 420px;
+    height: var(--dicht-hoogte, auto);  /* door JavaScript gemeten, zodat de hoogte kan meegroeien */
+    overflow: hidden;                   /* tijdens het openklappen blijft alles binnen de kaart */
+    padding: 23px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 32px;
+    background-color: rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(12px);
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
+    transition:
+        transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+        width 0.6s cubic-bezier(0.2, 1.05, 0.3, 1),
+        height 0.6s cubic-bezier(0.2, 1.05, 0.3, 1),
+        top 0.6s cubic-bezier(0.2, 1.05, 0.3, 1),
+        bottom 0.6s cubic-bezier(0.2, 1.05, 0.3, 1),
+        left 0.6s cubic-bezier(0.2, 1.05, 0.3, 1),
+        opacity 0.4s ease,
+        background-color 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+/* Tekstkolom */
+.tl-kaart__info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Fotovlak: pas zichtbaar als de kaart open is (placeholder, hier komt later een foto) */
+.tl-kaart__foto {
+    display: none;
+    flex: none;
+    width: 260px;
+    border: 1px solid var(--kleur-oranje);
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+}
+
+.tl-kaart__foto img {
+    position: absolute;     /* los van de kaarthoogte: de foto past zich aan het vlak aan, niet andersom */
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;      /* de foto vult het vlak; het bestand zelf blijft ongewijzigd */
+}
+
+.tl-kaart__foto--donker { background: var(--kleur-blauw-donker); }
+.tl-kaart__foto--blauw  { background: var(--kleur-blauw-licht); }
+.tl-kaart__foto--perzik { background: var(--kleur-perzik); }
+.tl-kaart__foto--oranje { background: var(--kleur-oranje); }
+
+/* De knop zit in de h3 en wordt over de hele kaart uitgerekt */
+.tl-kaart__knop {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-transform: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tl-kaart__knop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 32px;
+}
+
+.tl-kaart__datum,
+.tl-kaart__tekst {
+    max-width: 340.4px;
+    font-size: 19.136px;
+}
+
+.tl-kaart__datum {
+    color: var(--kleur-oranje);
+}
+
+.tl-kaart__titel {
+    max-width: 330px;       /* Figma: tussen 320 en 340px, zodat "HET MENSELIJK BREIN" op één regel past */
+    font-family: var(--font-kop);
+    font-weight: 800;
+    font-variation-settings: "CNTR" 0;
+    font-size: 52px;
+    line-height: 0.9;
+    text-transform: uppercase;
+}
+
+/* Signalen dat je op een kaart kunt klikken:
+   1. een plusje rechtsboven (wordt een kruisje als de kaart open is)
+   2. bij hover komt de kaart een stukje omhoog met een glasvlak, en de titel wordt oranje */
+.tl-kaart::after {
+    content: "+";
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(243, 137, 51, 0.7);
+    border-radius: 50%;
+    color: var(--kleur-oranje);
+    font-size: 22px;
+    line-height: 1;
+    pointer-events: none;     /* de klik gaat naar de knop in de titel */
+    transition:
+        transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.tl-item:not(.is-open) .tl-kaart:hover,
+.tl-item:not(.is-open) .tl-kaart:has(.tl-kaart__knop:focus-visible) {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.45);
+    background-color: rgba(255, 255, 255, 0.15);
+    box-shadow:
+        0 22px 44px rgba(0, 0, 0, 0.3),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.tl-item:not(.is-open) .tl-kaart:hover::after,
+.tl-item:not(.is-open) .tl-kaart:has(.tl-kaart__knop:focus-visible)::after {
+    transform: rotate(90deg);
+    background: var(--kleur-oranje);
+    color: var(--kleur-blauw-donker);
+}
+
+.tl-item.is-open .tl-kaart::after {
+    transform: rotate(45deg);   /* plus wordt kruisje: klik om te sluiten */
+}
+
+/* Hover op een dichte kaart: de titel wordt oranje */
+.tl-kaart__titel {
+    transition: color 0.3s ease;
+}
+
+.tl-item:not(.is-open) .tl-kaart:hover .tl-kaart__titel {
+    color: var(--kleur-oranje);
+}
+
+.tl-kaart__knop:focus-visible {
+    outline: none;
+}
+
+.tl-kaart:has(.tl-kaart__knop:focus-visible) {
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* Tekstkolom van een open kaart heeft meteen zijn eindbreedte (940 - rand - padding - foto - tussenruimte),
+   zodat de tekst niet verspringt terwijl de kaart groeit */
+.tl-item.is-open .tl-kaart__info {
+    flex: none;
+    width: 614px;
+}
+
+/* Open kaart (Figma: 940px breed, glas, foto links en tekst rechts).
+   De kaart klapt open vanaf zijn eigen plek en ligt dan over de kaarten ernaast;
+   de tijdlijn zelf verschuift niet. */
+.tl-kaart__open {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tl-kaart__open[hidden] {
+    display: none;
+}
+
+.tl-kaart__beschrijving {
+    max-width: 564.88px;
+    font-size: 19.136px;
+}
+
+.tl-kaart__acties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;     /* chips onderaan de kaart */
+}
+
+.tl-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tl-chips li {
+    padding: 6px 18px;
+    border: 1px solid var(--kleur-wit);
+    border-radius: 999px;
+    font-size: 19.136px;
+    white-space: nowrap;
+}
+
+.tl-knop {
+    position: relative;   /* boven de uitgerekte knop van de titel, zodat de link klikbaar blijft */
+    z-index: 1;
+    padding: 12px 28px;
+    border-radius: 999px;
+    background: var(--kleur-oranje);
+    color: #2B2C30;
+    font-size: 19.136px;
+    white-space: nowrap;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tl-knop:hover,
+.tl-knop:focus-visible {
+    transform: translateY(-2px);
+}
+
+.tl-item.is-open .tl-kaart {
+    z-index: 1;
+    width: 940px;
+    height: var(--open-hoogte, auto);   /* door JavaScript gemeten: de hoogte volgt de inhoud */
+    min-height: 240px;                  /* zodat het fotovlak niet te plat wordt bij weinig tekst */
+    padding: 19px;
+    border-color: rgba(255, 255, 255, 0.3);
+    border-radius: 40px;
+    /* helder glas, maar vrijwel dekkend: kaarten die eronder liggen schemeren er niet doorheen */
+    background:
+        linear-gradient(rgba(16, 46, 72, 0.72), rgba(16, 46, 72, 0.72)),
+        rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(28px) saturate(1.2);
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
+}
+
+.tl-item.is-open .tl-kaart__knop::after {
+    border-radius: 40px;
+}
+
+.tl-item.is-open .tl-kaart__foto {
+    display: block;
+}
+
+.tl-item.is-open .tl-kaart__tekst {
+    display: none;       /* de lange beschrijving neemt de plek van de korte tekst in */
+}
+
+.tl-item.is-open .tl-kaart__datum {
+    max-width: 564.88px;
+}
+
+.tl-item.is-open .tl-kaart__titel {
+    max-width: 491.2px;
+}
+
+.tl-item.is-open .tl-kaart__foto,
+.tl-item.is-open .tl-kaart__open {
+    animation: tekst-in 0.55s 0.12s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Open kaart: boven de route tot de bovenkant van de baan, onder de route tot de onderkant */
+.tl-item--boven.is-open .tl-kaart { bottom: calc(750px - var(--open-hoogte, 300px)); }
+.tl-item--onder.is-open .tl-kaart { top: calc(750px - 70px - var(--open-hoogte, 300px)); }   /* 70px lucht onder de kaart */
+
+/* Alleen tijdens het meten van de hoogte (zie script.js): geen animatie, hoogte volgt de inhoud */
+.tl-item.is-meten .tl-kaart {
+    transition: none;
+    height: auto;
+}
+
+/* Richting van het openklappen: JavaScript kiest wat in beeld past
+   (0px = naar rechts, -520px = naar links, -260px = naar beide kanten) */
+.tl-item.is-open .tl-kaart { left: var(--open-links, 0px); }
+
+/* De andere kaarten worden zwakker (Figma: 55%) */
+.tijdlijn__baan.heeft-open .tl-item:not(.is-open) .tl-kaart {
+    opacity: 0.55;
+}
+
+/* Steeltje (::before) en stip (::after) */
+.tl-item::before {
+    content: "";
+    position: absolute;
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 32px;
+    background: var(--kleur-oranje);
+}
+
+.tl-item::after {
+    content: "";
+    position: absolute;
+    left: calc(50% - 9px);
+    width: 18px;
+    height: 18px;
+    border: 3px solid var(--kleur-oranje);
+    border-radius: 50%;
+    background: var(--kleur-blauw-donker);
+}
+
+/* Boven de route: tekst, steeltje, stip */
+.tl-item--boven .tl-kaart { bottom: 434px; }   /* onderkant tekst op y=316 */
+.tl-item--boven::before { top: 316px; }
+.tl-item--boven::after { top: 348px; }      /* middelpunt op de route, y=357 */
+
+/* Onder de route: stip, steeltje, tekst */
+.tl-item--onder::after { top: 384px; }      /* middelpunt op de route, y=393 */
+.tl-item--onder::before { top: 402px; }
+.tl-item--onder .tl-kaart { top: 436px; }
+
+
+/* ==========================================================
+   9. FOOTER
+   ========================================================== */
+.footer {
+    padding-block: 60px 32px;
+}
+
+.footer__inhoud {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.footer__rij {
+    display: flex;
+    align-items: flex-end;
+    gap: 64px;
+}
+
+/* Foto in een glazen kader */
+.footer__foto {
+    flex: none;
+    width: 240px;
+    aspect-ratio: 871 / 1148;   /* precies de verhouding van de foto, dus niets afgesneden */
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 36px;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
+}
+
+.footer__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Kopje, titel en tekst */
+.footer__kop {
+    flex: 1 0 0;
+    min-width: 0;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+}
+
+.footer__titel {
+    font-size: 52px;          /* Figma: Thunder 52px, regelhoogte 0.9 */
+    line-height: 0.9;
+}
+
+.footer__tekst {
+    opacity: 0.75;
+}
+
+/* Contactgegevens in glas */
+.contactlijst {
+    flex: 1 0 0;
+    min-width: 0;
+    padding: 8px 28px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 32px;
+    background: rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(14px);
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
+}
+
+.contactlijst li + li {
+    border-top: 1px solid rgba(243, 137, 51, 0.35);
+}
+
+.contactlijst__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 18px;
+    white-space: nowrap;
+    line-height: 1.3;
+}
+
+.contactlijst__tekst {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.contactlijst__waarde {
+    font-size: 23.4px;
+}
+
+.contactlijst__soort {
+    opacity: 0.6;
+}
+
+.contactlijst__link::after {
+    content: "↗";
+    font-size: 23.4px;
+    color: var(--kleur-oranje);
+}
+
+/* Onderste regel */
+.footer__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.footer__copyright {
+    opacity: 0.6;
+}
+
+/* Open kaart: geen steeltje, de stip wordt oranje gevuld */
+.tl-item.is-open::before {
+    opacity: 0;
+}
+
+.tl-item.is-open::after {
+    background: var(--kleur-oranje);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tl-kaart,
+    .tl-item.is-open .tl-kaart,
+    .tl-item.is-open .tl-kaart__foto,
+    .tl-item.is-open .tl-kaart__open {
+        transition: none;
+        animation: none;
+    }
+}
+
+
+
+/* ==========================================================
+   10. ACHTERGROND
+   Eén vaste laag achter de hele pagina (scrolt niet mee, dus nergens naden).
+   Vier grote zachte vlekken in de kleuren uit Figma; elke vlek verschuift,
+   draait en verandert van vorm op zijn eigen tempo, waardoor de kleuren in elkaar overlopen.
+   ========================================================== */
+.achtergrond {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--kleur-blauw-donker);
+}
+
+.vlek {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    background: radial-gradient(closest-side,
+        rgba(var(--rgb), var(--a)) 0%,
+        rgba(var(--rgb), calc(var(--a) * 0.55)) 45%,
+        rgba(var(--rgb), 0) 100%);
+    will-change: transform;
+    animation: var(--beweging) var(--duur) ease-in-out infinite alternate;
+}
+
+.vlek--blauw {
+    --rgb: 32, 85, 119;  --a: 0.95;
+    width: 85vmax; height: 65vmax;
+    left: -25vmax; top: -20vmax;
+    --beweging: morph-a; --duur: 18s;
+}
+.vlek--oranje {
+    --rgb: 243, 137, 51; --a: 0.62;
+    width: 60vmax; height: 46vmax;
+    right: -18vmax; top: -12vmax;
+    --beweging: morph-b; --duur: 15s;
+}
+.vlek--bruin {
+    --rgb: 160, 110, 72; --a: 0.42;
+    width: 55vmax; height: 40vmax;
+    left: 25vw; top: 30vh;
+    --beweging: morph-c; --duur: 21s;
+}
+.vlek--blauw-licht {
+    --rgb: 32, 85, 119;  --a: 0.8;
+    width: 70vmax; height: 50vmax;
+    right: -20vmax; bottom: -25vmax;
+    --beweging: morph-b; --duur: 24s;
+}
+
+@keyframes morph-a {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1); }
+    50%  { transform: translate3d(14vw, 10vh, 0) rotate(25deg) scale(1.15, 0.85); }
+    100% { transform: translate3d(4vw, 24vh, 0) rotate(-15deg) scale(0.9, 1.2); }
+}
+@keyframes morph-b {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1); }
+    50%  { transform: translate3d(-18vw, 14vh, 0) rotate(-30deg) scale(0.85, 1.2); }
+    100% { transform: translate3d(-6vw, 30vh, 0) rotate(20deg) scale(1.2, 0.9); }
+}
+@keyframes morph-c {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1); }
+    50%  { transform: translate3d(18vw, -14vh, 0) rotate(40deg) scale(1.2, 0.8); }
+    100% { transform: translate3d(-16vw, 12vh, 0) rotate(-25deg) scale(0.85, 1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vlek { animation: none; }
+}
+
+/* ==========================================================
+   11. PROJECTPAGINA'S
+   Zelfde bouwstenen als de hoofdpagina: Thunder-koppen, // labels, glazen vlakken en de bewegende achtergrond.
+   ========================================================== */
+.project-pagina {
+    scroll-behavior: smooth;
+}
+
+/* Kop */
+.project-kop {
+    padding-top: 190px;      /* ruimte onder het vaste menu */
+    padding-bottom: 56px;
+}
+
+.project-terug {
+    display: inline-block;
+    margin-bottom: 36px;
+    transition: transform 0.4s cubic-bezier(0.2, 1.3, 0.35, 1);
+}
+
+.project-terug:hover,
+.project-terug:focus-visible {
+    transform: translateX(-6px);
+}
+
+.project-label {
+    margin-bottom: 18px;
+    font-size: var(--tekst-paragraph);
+    line-height: 1.3;
+}
+
+.project-titel {
+    max-width: 14ch;
+}
+
+.project-lead {
+    max-width: 30em;
+    margin-top: 32px;
+    font-size: var(--tekst-paragraph);
+    line-height: 1.3;
+}
+
+/* Gegevens: rol, periode, gebruikt */
+.project-meta {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 14px 64px;
+    margin-top: 48px;
+    padding: 22px 32px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 32px;
+    background:
+        linear-gradient(rgba(16, 46, 72, 0.35), rgba(16, 46, 72, 0.35)),
+        rgba(255, 255, 255, 0.09);
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
+    width: fit-content;
+    max-width: 100%;
+}
+
+.project-meta__rij {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.project-meta dd {
+    font-size: var(--tekst-sub);
+    line-height: 1.3;
+}
+
+/* Beeld (placeholder: gekleurd vlak met glasrand) */
+.project-beeld-sectie {
+    padding-bottom: 96px;
+}
+
+.project-beeld {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 40px;
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
+}
+
+.project-beeld img,
+.project-beeld video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-beeld figcaption {
+    position: relative;
+    margin: 22px 26px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(16, 46, 72, 0.45);
+    backdrop-filter: blur(6px);
+}
+
+.project-beeld--muur {
+    aspect-ratio: 4 / 3;      /* de muur met posters is staander dan de andere beelden */
+    background: #102E48;
+}
+
+.project-beeld--site {
+    aspect-ratio: 3808 / 1858;   /* verhouding van de schermopnames van de site */
+}
+
+.project-beeld--muur-staand {
+    aspect-ratio: 3 / 4;
+    background: #102E48;
+}
+
+.project-galerij.project-galerij--posters {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.project-beeld--oranje { background: linear-gradient(135deg, #F38933, #b4601f); }
+.project-beeld--blauw  { background: linear-gradient(135deg, #205577, #102E48); }
+.project-beeld--perzik { background: linear-gradient(135deg, #FABC8B, #c98a5b); }
+.project-beeld--donker { background: linear-gradient(135deg, #1a4466, #0a1c2c); }
+
+/* Blokken met tekst */
+.project-blok {
+    padding-block: 56px;
+}
+
+.project-blok__titel {
+    margin-bottom: 32px;
+}
+
+.project-blok__rij {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) 2fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.project-blok__rij .project-blok__titel {
+    margin-bottom: 0;
+}
+
+.project-blok__tekst {
+    max-width: 34em;
+    font-size: var(--tekst-paragraph);
+    line-height: 1.3;
+}
+
+/* Link naar een live website */
+.project-extern {
+    justify-self: start;
+    margin-top: 24px;
+    font-size: var(--tekst-paragraph);
+    line-height: 1.3;
+}
+
+.project-extern:hover,
+.project-extern:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* Legenda: wat betekent elke poster (twee kolommen, gescheiden door fijne lijnen) */
+.project-legenda {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 64px;
+}
+
+.project-legenda__item {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    grid-template-areas:
+        "nr titel"
+        ". tekst";
+    column-gap: 8px;
+    row-gap: 8px;
+    padding-block: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    align-content: start;     /* geen losse ruimte tussen titel en tekst als de buurkolom hoger is */
+}
+
+.project-legenda__nr {
+    grid-area: nr;
+    padding-top: 6px;
+}
+
+.project-legenda__titel {
+    grid-area: titel;
+    font-size: 40px;
+}
+
+.project-legenda__tekst {
+    grid-area: tekst;
+    max-width: 30em;
+    font-size: var(--tekst-sub);
+    line-height: 1.3;
+}
+
+/* Stappen: drie glazen kaarten */
+.project-stappen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.project-stap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 32px;
+    background:
+        linear-gradient(rgba(16, 46, 72, 0.35), rgba(16, 46, 72, 0.35)),
+        rgba(255, 255, 255, 0.09);
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
+}
+
+.project-stap__titel {
+    font-size: 40px;
+}
+
+.project-stap__tekst {
+    font-size: var(--tekst-sub);
+    line-height: 1.3;
+}
+
+/* Galerij: een breed beeld en twee kleine */
+.project-galerij {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.project-galerij__breed {
+    grid-column: 1 / -1;
+}
+
+.project-galerij .project-beeld {
+    border-radius: 32px;
+}
+
+/* Volgend project: ziet eruit als een map uit het werk-overzicht */
+.project-volgend-sectie {
+    padding-block: 72px 48px;
+}
+
+.project-volgend-label {
+    margin-bottom: 20px;
+    font-family: var(--font-tekst);   /* is een h2 voor de structuur, maar ziet eruit als een gewoon label */
+    font-weight: 700;
+    font-variation-settings: normal;
+    line-height: 1.3;
+    text-transform: none;
+}
+
+.project-volgend {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "tab tab"
+        "titel soort";
+    align-items: end;
+    gap: 6px 24px;
+    padding: 18px 40px 36px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 40px;
+    background:
+        linear-gradient(rgba(16, 46, 72, 0.35), rgba(16, 46, 72, 0.35)),
+        rgba(255, 255, 255, 0.09);
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
+    transition: transform 0.75s cubic-bezier(0.2, 1.3, 0.35, 1);
+}
+
+.project-volgend:hover,
+.project-volgend:focus-visible {
+    transform: translateY(-14px);
+}
+
+.project-volgend__tab {
+    grid-area: tab;
+    color: var(--kleur-oranje);
+}
+
+.project-volgend__titel {
+    grid-area: titel;
+    font-family: var(--font-kop);
+    font-weight: 800;
+    font-variation-settings: "CNTR" 0;
+    font-size: var(--tekst-heading-1);
+    line-height: 0.87;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.project-volgend__soort {
+    grid-area: soort;
+}
+
+.project-volgend__pijl {
+    position: absolute;
+    top: 18px;
+    right: 40px;
+    color: var(--kleur-oranje);
+    font-size: 32px;
+    line-height: 1;
+    transition: transform 0.4s cubic-bezier(0.2, 1.3, 0.35, 1);
+}
+
+.project-volgend:hover .project-volgend__titel,
+.project-volgend:focus-visible .project-volgend__titel {
+    color: var(--kleur-oranje);
+}
+
+.project-volgend:hover .project-volgend__pijl,
+.project-volgend:focus-visible .project-volgend__pijl {
+    transform: translateX(8px);
+}
+
+/* Onthullen bij scrollen (project.js zet de klassen; zonder JavaScript is alles gewoon zichtbaar) */
+.onthul-start {
+    opacity: 0;
+    transform: translateY(28px);
+}
+
+.onthul-start.is-zichtbaar {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: var(--vertraging, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-pagina { scroll-behavior: auto; }
+    .onthul-start { opacity: 1; transform: none; }
+    .project-volgend, .project-terug { transition: none; }
+}

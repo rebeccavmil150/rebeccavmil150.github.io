@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arduino-project — Rebecca van Mil</title>
+    <meta name="description" content="Live visuals bij het nummer Left to Right van Marcollective, bestuurd met een zelfgebouwde houten controller. Gemaakt voor een opdracht met het Conservatorium Maastricht.">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="project-pagina">
+    <!-- Vaste, zacht morphende gradient achter de hele pagina -->
+    <div class="achtergrond" aria-hidden="true">
+        <span class="vlek vlek--blauw"></span>
+        <span class="vlek vlek--oranje"></span>
+        <span class="vlek vlek--bruin"></span>
+        <span class="vlek vlek--blauw-licht"></span>
+    </div>
+
+    <!-- Navigatie: blijft bovenaan staan tijdens het scrollen -->
+    <header class="nav-balk container">
+        <div class="nav">
+            <a class="nav__merk" href="index.html#hero">CMD student jaar 2</a>
+
+            <nav class="nav__links" aria-label="Hoofdnavigatie">
+                <a href="index.html#intro">over mij</a>
+                <a href="index.html#werk">werk</a>
+                <a href="index.html#tijdlijn">ervaring</a>
+            </nav>
+
+            <a class="knop-glas" href="#contact">
+                <img src="assets/img/icon-sparkle.svg" alt="" width="17" height="17">
+                <span>Koffie?</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Kop van het project -->
+        <section class="project-kop" aria-labelledby="project-titel">
+            <div class="container">
+                <a class="project-terug tekst-klein accent" href="index.html#werk">← alle werk</a>
+
+                <p class="project-label accent">// 03 · ontwerp &amp; techniek</p>
+                <h1 class="titel project-titel" id="project-titel">Arduino-project</h1>
+                <p class="project-lead">Live visuals bij het nummer Left to Right van Marcollective, bestuurd met een zelfgebouwde houten controller. Gemaakt voor een opdracht met het Conservatorium Maastricht.</p>
+
+                <dl class="project-meta">
+                    <div class="project-meta__rij">
+                        <dt class="tekst-klein accent">// rol</dt>
+                        <dd>Ontwerp, code &amp; bouw</dd>
+                    </div>
+                    <div class="project-meta__rij">
+                        <dt class="tekst-klein accent">// periode</dt>
+                        <dd>2025</dd>
+                    </div>
+                    <div class="project-meta__rij">
+                        <dt class="tekst-klein accent">// gebruikt</dt>
+                        <dd><ul class="tl-chips"><li>Arduino</li><li>Processing</li></ul></dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- Hoofdbeeld (placeholder: vervang door een afbeelding) -->
+        <section class="project-beeld-sectie" aria-label="Hoofdbeeld">
+            <div class="container">
+                <figure class="project-beeld project-beeld--donker" data-onthul>
+                    <video src="assets/img/arduino-demo.mp4" poster="assets/img/arduino-demo-poster.jpg" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Rebecca bedient de houten controller met draaiknoppen en knoppen; op het laptopscherm verandert de animatie mee: kleuren, cirkels en een mandala."></video>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Het idee -->
+        <section class="project-blok" aria-labelledby="idee-titel">
+            <div class="container project-blok__rij">
+                <h2 id="idee-titel" class="project-blok__titel">Het idee</h2>
+                <p class="project-blok__tekst" data-onthul>Voor een schoolopdracht in samenwerking met het Conservatorium Maastricht moesten we visuals maken die als achtergrond dienden tijdens een live optreden op de expositie. Ik maakte visuals voor het nummer Left to Right van Marcollective. Daarvoor onderzocht ik de betekenis van het nummer en waar de band vandaan komt. Daaruit kwamen mijn visuals voort.</p>
+            </div>
+        </section>
+
+        <!-- Aanpak -->
+        <section class="project-blok" aria-labelledby="aanpak-titel">
+            <div class="container">
+                <h2 id="aanpak-titel" class="project-blok__titel">Mijn aanpak</h2>
+                <ol class="project-stappen">
+                    <li class="project-stap" data-onthul>
+                        <p class="project-stap__nr accent tekst-klein">// 01</p>
+                        <h3 class="project-stap__titel">Onderzoek &amp; prototypes</h3>
+                        <p class="project-stap__tekst">Ik onderzocht de betekenis van het nummer en de afkomst van de band en ontwierp daarmee de scènes. Uiteindelijk heb ik die ietwat aangepast, omdat de eerste ontwerpen te lastig voor mij waren om te maken.</p>
+                    </li>
+                    <li class="project-stap" data-onthul>
+                        <p class="project-stap__nr accent tekst-klein">// 02</p>
+                        <h3 class="project-stap__titel">Programmeren</h3>
+                        <p class="project-stap__tekst">De animatie en de koppeling met de controller heb ik geprogrammeerd in Processing.</p>
+                    </li>
+                    <li class="project-stap" data-onthul>
+                        <p class="project-stap__nr accent tekst-klein">// 03</p>
+                        <h3 class="project-stap__titel">Bouwen</h3>
+                        <p class="project-stap__tekst">Ik heb de Arduino zelf gesoldeerd, zodat de knoppen en draaiknoppen verbonden zijn, en ik heb ook de houten behuizing gemaakt.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Beelden (placeholders) -->
+        <section class="project-blok" aria-labelledby="beelden-titel">
+            <div class="container">
+                <h2 id="beelden-titel" class="project-blok__titel">De prototypes</h2>
+                <div class="project-galerij">
+                    <figure class="project-beeld project-beeld--donker project-galerij__breed" data-onthul>
+                        <img src="assets/img/arduino-prototype-1.jpg" width="1801" height="1001" loading="lazy" alt="Prototype van een scène: het silhouet van een gitarist met muzieknoten die omhoog zweven, voor een gloeiende oranje, gele en blauwe lucht met een maan.">
+                    </figure>
+                    <figure class="project-beeld project-beeld--oranje" data-onthul>
+                        <img src="assets/img/arduino-prototype-2.jpg" width="1801" height="1001" loading="lazy" alt="Prototype van een scène: een ronde mandala met een zon-achtig patroon en een spiraal in het midden, op een oranjerode achtergrond.">
+                    </figure>
+                    <figure class="project-beeld project-beeld--perzik" data-onthul>
+                        <img src="assets/img/arduino-prototype-3.jpg" width="1801" height="1001" loading="lazy" alt="Prototype van een scène: organische oranje, perzik en bruine vormen rond een crèmekleurige open ruimte.">
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resultaat -->
+        <section class="project-blok" aria-labelledby="resultaat-titel">
+            <div class="container project-blok__rij">
+                <h2 id="resultaat-titel" class="project-blok__titel">Het resultaat</h2>
+                <p class="project-blok__tekst" data-onthul>Een werkende houten controller waarmee je de visuals live aanstuurt, passend bij het nummer. In dit project kwamen onderzoek, ontwerp, programmeren en maken samen.</p>
+            </div>
+        </section>
+
+        <!-- Volgend project -->
+        <section class="project-volgend-sectie" aria-labelledby="volgend-titel">
+            <div class="container">
+                <h2 id="volgend-titel" class="tekst-klein project-volgend-label"><span class="accent">//</span> volgend project</h2>
+                <a class="project-volgend" href="project-deze-website.html">
+                    <span class="project-volgend__tab tekst-klein">// 04</span>
+                    <span class="project-volgend__titel">Deze website</span>
+                    <span class="project-volgend__soort tekst-klein">ontwerp in Figma</span>
+                    <span class="project-volgend__pijl" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contact">
+        <div class="footer__inhoud container">
+
+            <div class="footer__rij">
+                <figure class="footer__foto">
+                    <img src="assets/img/rebecca-contact.jpg" alt="Portret van Rebecca van Mil" width="871" height="1148">
+                </figure>
+
+                <div class="footer__kop">
+                    <p class="tekst-klein"><span class="accent">//</span> contact</p>
+                    <h2 class="footer__titel">Koffie drinken?</h2>
+                    <p class="footer__tekst tekst-klein">Het lijkt me leuk om elkaar te leren kennen.<br>Hiernaast vind je mijn contactgegevens.</p>
+                </div>
+
+                <ul class="contactlijst">
+                    <li>
+                        <a class="contactlijst__link" href="mailto:Rebeccavanmil@gmail.com">
+                            <div class="contactlijst__tekst">
+                                <p class="contactlijst__waarde">Rebeccavanmil@gmail.com</p>
+                                <p class="contactlijst__soort tekst-klein">E-mail</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="contactlijst__link" href="https://www.linkedin.com/in/REBECCA-LINKEDIN-URL" target="_blank" rel="noopener">
+                            <div class="contactlijst__tekst">
+                                <p class="contactlijst__waarde">Rebecca van Mil</p>
+                                <p class="contactlijst__soort tekst-klein">LinkedIn</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="contactlijst__link" href="tel:+31646329917">
+                            <div class="contactlijst__tekst">
+                                <p class="contactlijst__waarde">+31 6 46329917</p>
+                                <p class="contactlijst__soort tekst-klein">Telefoon</p>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer__meta tekst-klein">
+                <p class="footer__copyright">© 2026 Rebecca van Mil · Maastricht</p>
+                <a class="footer__terug accent" href="#top">// terug naar boven ↑</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="js/project.js"></script>
+</body>
+</html>
